@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Variantes de &lt;most-built-by&gt; - Most Studio Brand</title>
+  <style>
+    :root {
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 40px 24px;
+      background-color: #080B11;
+      color: #F1F5F9;
+    }
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+    .header-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 0 0 8px 0;
+      background: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    p.subtitle {
+      color: #94A3B8;
+      font-size: 1.05rem;
+      margin: 0 0 36px 0;
+    }
+
+    .section-card {
+      background: #111827;
+      border: 1px solid #1F2937;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    .section-card.light-bg {
+      background: #FFFFFF;
+      border-color: #E2E8F0;
+      color: #0F172A;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 0 0 24px 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-card.light-bg .section-title {
+      border-bottom-color: #E2E8F0;
+    }
+
+    .grid-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .test-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 20px 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      min-width: 210px;
+      min-height: 110px;
+    }
+
+    .section-card.light-bg .test-box {
+      background: rgba(0, 0, 0, 0.02);
+      border-color: rgba(0, 0, 0, 0.12);
+    }
+
+    .tag-label {
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: #38BDF8;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    .section-card.light-bg .tag-label {
+      color: #0284C7;
+      background: rgba(2, 132, 199, 0.1);
+    }
+  </style>
+  <script type="module" src="./dist/index.mjs"></script>
+</head>
+<body>
+  <div class="container">
+    <h1 class="header-title">🚀 Variantes de &lt;most-built-by&gt;</h1>
+    <p class="subtitle">Nuevos layouts para "Construido por Most Studio" (Horizontal, Apilado/Stacked, Badge y Texto Animado).</p>
+
+    <!-- SECCIÓN 1: LAYOUTS VERTICALES / APILADOS (STACKED) -->
+    <div class="section-card">
+      <div class="section-title">1. 🥞 Layouts Verticales / Apilados (stacked)</div>
+      <div class="grid-row">
+        <div class="test-box">
+          <span class="tag-label">variant="stacked"</span>
+          <most-built-by variant="stacked" size="14"></most-built-by>
+        </div>
+        <div class="test-box">
+          <span class="tag-label">variant="stacked" theme="gradient"</span>
+          <most-built-by variant="stacked" theme="gradient" size="15"></most-built-by>
+        </div>
+        <div class="test-box">
+          <span class="tag-label">variant="stacked-icon"</span>
+          <most-built-by variant="stacked-icon" size="14"></most-built-by>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2: ESTILO BADGE / PÍLDORA -->
+    <div class="section-card">
+      <div class="section-title">2. 🏷️ Estilo Badge / Píldora moderna (badge)</div>
+      <div class="grid-row">
+        <div class="test-box">
+          <span class="tag-label">variant="badge"</span>
+          <most-built-by variant="badge" size="14"></most-built-by>
+        </div>
+        <div class="test-box">
+          <span class="tag-label">variant="badge" theme="gradient"</span>
+          <most-built-by variant="badge" theme="gradient" size="14"></most-built-by>
+        </div>
+        <div class="test-box">
+          <span class="tag-label">variant="badge" size="18"</span>
+          <most-built-by variant="badge" theme="gradient" size="18"></most-built-by>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 3: LAYOUT HORIZONTAL Y TEXTO ANIMADO -->
+    <div class="section-card">
+      <div class="section-title">3. ⚡ Layout Horizontal Tradicional y Gradiente Animado</div>
+      <div class="grid-row">
+        <div class="test-box">
+          <span class="tag-label">variant="with-logo" (Default)</span>
+          <most-built-by variant="with-logo" size="15"></most-built-by>
+        </div>
+        <div class="test-box">
+          <span class="tag-label">theme="gradient" (Animado)</span>
+          <most-built-by variant="with-logo" theme="gradient" size="16"></most-built-by>
+        </div>
+        <div class="test-box">
+          <span class="tag-label">variant="text" (Solo Texto)</span>
+          <most-built-by variant="text" theme="gradient" size="15"></most-built-by>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 4: PRUEBAS EN FONDO CLARO -->
+    <div class="section-card light-bg">
+      <div class="section-title">4. ☀️ Variantes en Fondo Claro (Light Mode)</div>
+      <div class="grid-row">
+        <div class="test-box">
+          <span class="tag-label">variant="stacked" theme="light"</span>
+          <most-built-by variant="stacked" theme="light" size="14"></most-built-by>
+        </div>
+        <div class="test-box">
+          <span class="tag-label">variant="badge" theme="light"</span>
+          <most-built-by variant="badge" theme="light" size="14"></most-built-by>
+        </div>
+        <div class="test-box">
+          <span class="tag-label">variant="with-logo" theme="light"</span>
+          <most-built-by variant="with-logo" theme="light" size="15"></most-built-by>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

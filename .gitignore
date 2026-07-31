@@ -1,0 +1,20 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build outputs
+# Note: dist is included in git for reference if desired, or ignored if built in CI.
+# We keep dist tracked or ignored based on standard practice.
+
+# IDE and OS
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# Logs & Temp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.temp

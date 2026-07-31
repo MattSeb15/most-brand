@@ -1,0 +1,37 @@
+{
+  "name": "moststudio-brand",
+  "version": "1.0.0",
+  "description": "Oficial Most Studio Reusable Web Components Brand Package (Zero Dependencies)",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "unpkg": "dist/index.mjs",
+  "jsdelivr": "dist/index.mjs",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "most-studio",
+    "web-components",
+    "custom-elements",
+    "brand",
+    "design-system",
+    "typescript"
+  ],
+  "author": "Most Studio <contacto@moststudio.pro>",
+  "license": "MIT",
+  "homepage": "https://moststudio.pro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/most-studio/most-brand.git"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.6",
+    "typescript": "^5.7.3"
+  }
+}
