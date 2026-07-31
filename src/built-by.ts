@@ -45,13 +45,17 @@ export class MostBuiltBy extends HTMLElement {
   private render() {
     const { variant, theme, size } = this;
     
-    // Color tokens
-    const textColor = theme === 'light' ? '#475569' : '#94A3B8';
-    const textHoverColor = theme === 'light' ? '#0F172A' : '#FFFFFF';
-    const brandTextColor = theme === 'light' ? '#0F172A' : '#FFFFFF';
-    const badgeBg = theme === 'light' ? '#F1F5F9' : 'rgba(255, 255, 255, 0.05)';
-    const badgeBorder = theme === 'light' ? '#E2E8F0' : 'rgba(255, 255, 255, 0.1)';
-    const badgeHoverBorder = theme === 'light' ? '#CBD5E1' : 'rgba(255, 255, 255, 0.25)';
+    // Color tokens with light / dark / gradient theme awareness
+    const isLight = theme === 'light';
+    const isGradient = theme === 'gradient' || variant === 'animated';
+
+    const defaultTextColor = isLight ? '#475569' : '#94A3B8';
+    const defaultHoverColor = isLight ? '#0F172A' : (isGradient ? 'var(--foreground, currentColor)' : '#FFFFFF');
+    const brandTextColor = isLight ? '#0F172A' : '#FFFFFF';
+    
+    const badgeBg = isLight ? '#F1F5F9' : 'rgba(255, 255, 255, 0.05)';
+    const badgeBorder = isLight ? '#E2E8F0' : 'rgba(255, 255, 255, 0.1)';
+    const badgeHoverBorder = isLight ? '#CBD5E1' : 'rgba(255, 255, 255, 0.25)';
 
     const logoSize = Math.round(size * 1.35);
     const gap = Math.round(size * 0.45);
@@ -62,13 +66,9 @@ export class MostBuiltBy extends HTMLElement {
     let contentHtml = '';
     let layoutCss = '';
 
-    const isGradient = theme === 'gradient' || variant === 'animated';
     const brandClass = isGradient ? 'brand-name gradient-text' : 'brand-name';
 
     if (variant === 'stacked') {
-      // Layout Vertical:
-      // "Construido por"
-      // [Icon] Most Studio
       layoutCss = `
         .built-by-container {
           display: inline-flex;
@@ -79,10 +79,14 @@ export class MostBuiltBy extends HTMLElement {
         }
         .stacked-subtext {
           font-size: ${Math.round(size * 0.85)}px;
-          color: ${textColor};
+          color: var(--most-built-by-color, ${defaultTextColor});
           text-transform: uppercase;
           letter-spacing: 0.08em;
           font-weight: 600;
+          transition: color 0.2s ease;
+        }
+        .built-by-link:hover .stacked-subtext {
+          color: var(--most-built-by-hover-color, ${defaultHoverColor});
         }
         .stacked-main {
           display: inline-flex;
@@ -100,9 +104,6 @@ export class MostBuiltBy extends HTMLElement {
         </div>
       `;
     } else if (variant === 'stacked-icon') {
-      // Layout Vertical:
-      // "Construido por"
-      // [Icon]
       const bigIcon = getMostLogoSvg(Math.round(size * 2.2));
       layoutCss = `
         .built-by-container {
@@ -114,10 +115,14 @@ export class MostBuiltBy extends HTMLElement {
         }
         .stacked-subtext {
           font-size: ${Math.round(size * 0.85)}px;
-          color: ${textColor};
+          color: var(--most-built-by-color, ${defaultTextColor});
           text-transform: uppercase;
           letter-spacing: 0.08em;
           font-weight: 600;
+          transition: color 0.2s ease;
+        }
+        .built-by-link:hover .stacked-subtext {
+          color: var(--most-built-by-hover-color, ${defaultHoverColor});
         }
       `;
       contentHtml = `
@@ -127,7 +132,6 @@ export class MostBuiltBy extends HTMLElement {
         </div>
       `;
     } else if (variant === 'badge') {
-      // Layout Badge / Pill estilo tarjeta
       layoutCss = `
         .built-by-link {
           padding: ${Math.round(size * 0.5)}px ${Math.round(size * 0.9)}px;
@@ -146,12 +150,10 @@ export class MostBuiltBy extends HTMLElement {
         <span>Construido por <strong class="${brandClass}">Most Studio</strong></span>
       `;
     } else if (variant === 'text') {
-      // Solo texto sin icono
       contentHtml = `
         <span>Construido por <strong class="${brandClass}">Most Studio</strong></span>
       `;
     } else {
-      // Horizontal por defecto (with-logo / animated)
       contentHtml = `
         ${iconHtml}
         <span>Construido por <strong class="${brandClass}">Most Studio</strong></span>
@@ -173,7 +175,7 @@ export class MostBuiltBy extends HTMLElement {
           display: inline-flex;
           align-items: center;
           gap: ${gap}px;
-          color: ${textColor};
+          color: var(--most-built-by-color, ${defaultTextColor});
           font-size: ${size}px;
           font-weight: 500;
           text-decoration: none;
@@ -182,7 +184,7 @@ export class MostBuiltBy extends HTMLElement {
         }
 
         .built-by-link:hover {
-          color: ${textHoverColor};
+          color: var(--most-built-by-hover-color, ${defaultHoverColor});
           transform: translateY(-1.5px);
         }
 

@@ -1,6 +1,6 @@
 {
   "name": "moststudio-brand",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Oficial Most Studio Reusable Web Components Brand Package (Zero Dependencies)",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -28,7 +28,7 @@
   "homepage": "https://moststudio.pro",
   "repository": {
     "type": "git",
-    "url": "https://github.com/most-studio/most-brand.git"
+    "url": "git+https://github.com/MattSeb15/most-brand.git"
   },
   "devDependencies": {
     "tsup": "^8.3.6",
